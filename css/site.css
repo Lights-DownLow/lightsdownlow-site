@@ -220,3 +220,14 @@ html.js [data-rise].is-in{opacity:1;transform:none}
   html.js [data-rise],html.js .tile:not(.is-in),html.js .hero__copy > *{opacity:1;transform:none;filter:none;transition:none}
   .btn,.btn .ph,.reel__item,.tabs__line,.tab,.tile,.tile img,.tile video,.vbtn{transition:none}
 }
+
+/* out of office: nothing booked, the hero is type only */
+.hero--ooo .reel{display:none}
+.hero--ooo .hero__body{grid-area:1/1/2/3}
+.hero--ooo .hero__copy{max-width:min(64rem,86vw)}
+.hero--ooo .hero__title{max-width:14ch}
+.hero--ooo .hero__sub{max-width:30ch}
+@media (max-width:860px){
+.hero--ooo .hero__pin{min-height:calc(78svh - var(--navh));justify-content:flex-end}
+.hero--ooo .hero__copy{max-width:none}
+}

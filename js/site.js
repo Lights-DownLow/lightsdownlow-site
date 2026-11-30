@@ -67,13 +67,13 @@ const showLabel = s => (s.name ? s.name + ': ' : '') + s.head.concat(s.support |
 const price = s => String(s.price || '').replace(/–/g, '-');
 
 /* ------------------------------------------------------------------- hero */
-// One slide per upcoming show: its words bottom-left, its flyer alone on the right. With nothing booked, the newest flyer and a line saying so.
+// One slide per upcoming show: its words bottom-left, its flyer alone on the right. With nothing booked, an out of office note in type, no flyer. The normal hero returns as soon as a show is added to js/data.js.
 const hero = $('#shows'), reel = $('#reel'), copy = $('#hero-copy'), tabs = $('#hero-tabs');
-const slides = upcoming.length ? upcoming.map(s => ({ s, k: flyerK(s) })) : [{ s: null, k: F.length ? 0 : -1 }];
+const slides = upcoming.length ? upcoming.map(s => ({ s, k: flyerK(s) })) : [{ s: null, k: -1 }];
 let items = [], tabBtns = [], tabLine = null, active = -1, panST = null, panStops = [], copyTimer = 0;
 function copyHTML(s) {
-  if (!s) return `<h2 class="hero__title" id="hero-title" style="--ts:.62">Nothing on the books right now</h2><p class="hero__sub">New shows land on Resident Advisor first.</p>` +
-    `<p class="hero__cta"><a class="btn" href="https://ra.co/promoters/20694" target="_blank" rel="noopener">Follow on RA ${ARROW}</a></p>`;
+  if (!s) return `<h2 class="hero__title" id="hero-title">Out of office until January</h2><p class="hero__sub">Get on the list for new shows and announcements.</p>` +
+    `<p class="hero__cta"><a class="btn" href="#list">Get on the list</a></p>`;
   const d = dparts(s.date), rest = showRest(s), sold = s.status === 'soldout', title = showTitle(s), n = title.length;
   const ts = n <= 9 ? 1 : n <= 13 ? .86 : n <= 18 ? .72 : n <= 24 ? .62 : .54;
   return `<p class="hero__date"><time datetime="${s.date}">${d.wdl}, ${d.mo} ${d.day}</time></p>` +
@@ -117,7 +117,8 @@ function renderHero() {
       n.style.cssText = `--ar:${f.w}/${f.h};--c:${f.c}`;
       n.setAttribute('aria-label', `Flyer for ${s ? showLabel(s) : 'the most recent show'}. Open larger.`);
       n.innerHTML = `<img src="f/l/${id3(f.n)}.webp${FV}" alt="" decoding="async" draggable="false">`;
-    } else n = el('div', 'reel__item reel__item--none', '<span>Flyer to come</span>');
+    } else if (!s) { n = el('div', 'reel__item'); n.hidden = true; hero.classList.add('hero--ooo'); }
+    else n = el('div', 'reel__item reel__item--none', '<span>Flyer to come</span>');
     n.dataset.i = j;
     return n;
   });
